@@ -261,7 +261,7 @@ header .wrap{padding-top:6px;padding-bottom:6px}
 </div>
 <label for="gemail">Email address</label>
 <input id="gemail" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-<input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" disabled>
 <label class="ok"><input type="checkbox" id="gok" required checked> <span>No spam, unsubscribe any time.</span></label>
 <div id="gvhost"></div>
 <button class="btn" type="submit" id="gbtn">Download free ↓</button>
@@ -961,14 +961,13 @@ if(FORM_ENDPOINT.indexOf("script.google.com")>-1)return fetch(FORM_ENDPOINT,{met
 var fd=new FormData();for(var k in o)fd.append(k,o[k]);return fetch(FORM_ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}}).then(function(r){if(!r.ok)throw 0})}
 function gate(){var h=H[P],n=h.q.length,t='<h3 class="qh">'+h.e+" "+h.p+' Quiz</h3><p class="qs">'+n+' questions · about 2 minutes</p>';
 if(U){box.innerHTML=t+'<p>Hi <b>'+esc(U.name)+'</b>! Ready when you are.</p><button class="btn" type="button" id="qgo">Start quiz →</button>';document.getElementById("qgo").onclick=start;return}
-box.innerHTML=t+'<div class="row"><div><label for="qn">Your name</label><input id="qn" type="text" autocomplete="name" placeholder="Name" style="width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;margin-bottom:14px"></div><div><label for="qr">I am a</label><select id="qr"><option selected>Child</option><option>Parent</option></select></div></div><label for="qe">Email address</label><input id="qe" type="email" autocomplete="email" placeholder="you@example.com"><input class="hp" id="qhp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="qs">No spam, unsubscribe any time.</p><div id="qvhost"></div><button class="btn" type="button" id="qgo">Start quiz →</button><p id="qmsg" role="status"></p>';
+box.innerHTML=t+'<div class="row"><div><label for="qn">Your name</label><input id="qn" type="text" autocomplete="name" placeholder="Name" style="width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;margin-bottom:14px"></div><div><label for="qr">I am a</label><select id="qr"><option selected>Child</option><option>Parent</option></select></div></div><label for="qe">Email address</label><input id="qe" type="email" autocomplete="email" placeholder="you@example.com"><p class="qs">No spam, unsubscribe any time.</p><div id="qvhost"></div><button class="btn" type="button" id="qgo">Start quiz →</button><p id="qmsg" role="status"></p>';
 document.getElementById("qgo").onclick=start}
 function say(t,e){var m=document.getElementById("qmsg");if(m){m.textContent=t;m.className=e?"err":""}}
 function start(){var h=H[P];
 if(!U){var n=document.getElementById("qn").value.trim(),e=document.getElementById("qe").value.trim(),r=document.getElementById("qr").value;
 if(!n){say("Please enter your name.",1);return}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){say("Please enter a valid email address.",1);return}
-if(document.getElementById("qhp").value)return;
 var bt=document.getElementById("qgo");bt.disabled=true;say("Checking your email…");
 ibv.ask(e,document.getElementById("qvhost")).then(function(rr){say("Starting…");
 post({name:n,email:e,role:r,resource:"Quiz: "+h.p+" Quiz",subject:"Quiz started: "+h.p+" Quiz"}).then(begin,function(){console.warn("Quiz details could not be saved online.");begin()})},function(err){say(ibv.msg(err),1);bt.disabled=false});function begin(){U={name:n,email:e,role:r};Q=0;S=0;ques()}return}
@@ -1078,7 +1077,7 @@ M.addEventListener("click",function(e){if(e.target.hasAttribute&&e.target.hasAtt
 <div class="enq" id="enq"><div class="gate enq-box" role="dialog" aria-modal="true" aria-labelledby="enqt"><button type="button" id="enqx" aria-label="Close">×</button>
 <div class="eyebrow">Course enquiry</div><h3 id="enqt"></h3><p class="qs">Tell us who to contact. Our team will share the schedule, fees and free demo details.</p>
 <div class="row"><div><label for="en">Your name</label><input id="en" type="text" autocomplete="name" placeholder="Name" style="width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;margin-bottom:14px"></div><div><label for="er">I am a</label><select id="er"><option>Parent</option><option>Student</option></select></div></div>
-<label for="ee">Email address</label><input id="ee" type="email" autocomplete="email" placeholder="you@example.com"><input class="hp" id="eh" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="ee">Email address</label><input id="ee" type="email" autocomplete="email" placeholder="you@example.com">
 <p class="qs" style="margin:4px 0 12px">🔒 No spam, unsubscribe any time.</p>
 <p id="emsg" role="status" aria-live="polite"></p><div id="evhost"></div><button class="btn" type="button" id="ego">Send enquiry →</button></div></div>
 <script>
@@ -1092,7 +1091,6 @@ function busy(on,t){var b=$("ego");b.disabled=on;b.textContent=on?(t||"Sending�
 function go(){var n=$("en").value.trim(),em=$("ee").value.trim(),c=C[cur],role=$("er").value,MAIL="infibeecoders@gmail.com";
 if(!n){say("Please enter your name.",1);$("en").focus();return}
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){say("Please enter a valid email address.",1);$("ee").focus();return}
-if($("eh").value){say("Something went wrong. Please refresh the page and try again.",1);return}
 busy(true,"Checking your email…");say("");
 var pending=true,watch=setTimeout(function(){if(pending)say("Still working… this can take a few seconds. If nothing changes, email us at "+MAIL+".",1)},15000);
 var info={email:em,role:role};
